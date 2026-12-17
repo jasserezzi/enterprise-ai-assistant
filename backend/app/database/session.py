@@ -1,5 +1,7 @@
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
+from collections.abc import Generator
+from sqlalchemy.orm import Session
 
 from app.core.config import settings
 
@@ -14,7 +16,12 @@ SessionLocal = sessionmaker(
     autoflush=False,
     autocommit=False,
 )
-
+def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 def test_database_connection():
     with engine.connect() as connection:

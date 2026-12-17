@@ -26,8 +26,14 @@ class User(Base):
     full_name: Mapped[str] = mapped_column(
         String(150),
         nullable=False,
-    )
 
+    )
+    role: Mapped[str] = mapped_column(
+        String(30),
+        nullable=False,
+        default="employee",
+        server_default="employee",
+    )
     organization_id: Mapped[int] = mapped_column(
         ForeignKey("organizations.id"),
         nullable=False,
